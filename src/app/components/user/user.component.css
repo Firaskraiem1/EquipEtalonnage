@@ -1,0 +1,217 @@
+@import 'https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css';
+@import 'https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css';
+
+body {
+    background: #f5f5f5;
+}
+
+a {
+    cursor: pointer;
+}
+
+.navbar {
+    margin-bottom: 30px;
+}
+
+.card {
+    /* border: none;
+    -webkit-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .05);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .05);
+    margin-bottom: 30px; */
+    border: 1px solid #ddd;
+    /* Add a light gray border */
+    -webkit-box-shadow: 0 4px 8px 0 rgba(0, 0, 0, .1);
+    /* Increase shadow for better visibility */
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, .1);
+    /* Increase shadow for better visibility */
+    margin-bottom: 30px;
+}
+
+.w-60 {
+    width: 60px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0 0 10px;
+    font-weight: 600;
+}
+
+.social-links li a {
+    -webkit-border-radius: 50%;
+    background-color: rgba(89, 206, 181, .85);
+    border-radius: 50%;
+    color: #fff;
+    display: inline-block;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    width: 30px;
+    font-size: 12px;
+}
+
+a {
+    color: #707070;
+}
+
+i {
+    color: white;
+}
+
+a {
+    color: white;
+}
+
+.add-equipement {
+
+    margin-top: 30px;
+    background-color: #EDF6FF;
+    /* Optional: Add background color */
+    padding: 20px;
+    /* Optional: Add padding */
+    border-radius: 8px;
+    /* Optional: Add border radius */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+nz-form-item {
+    display: block;
+    margin-bottom: 16px;
+}
+
+.form {
+    justify-content: center;
+    text-align: left;
+    width: 550px;
+}
+
+.fo {
+    justify-content: center;
+    align-items: center;
+}
+
+.custom-file {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    height: 38px;
+    /* Adjust height as needed */
+}
+
+.custom-file-input {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 100%;
+    min-height: 100%;
+    font-size: 100px;
+    text-align: right;
+    filter: alpha(opacity=0);
+    opacity: 0;
+    outline: none;
+    background: white;
+    cursor: inherit;
+    display: block;
+}
+
+.password-icon {
+    cursor: pointer;
+    font-size: 16px;
+    /* Ajustez selon vos besoins */
+    color: #000;
+    /* Ajustez selon vos besoins */
+}
+
+.custom-file-label {
+    position: relative;
+    padding: 7px 12px;
+    background-color: #ffffff;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    display: block;
+    height: 100%;
+    cursor: pointer;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    /* Optional: to add space between the buttons */
+}
+
+.annuler-button {
+    background-color: #FF3236;
+    color: white;
+    border: none;
+    height: 20%;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-right: 10px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.ajouter-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    height: 20%;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.ajouter-button1 {
+    background-color: #5a6268;
+    color: white;
+    border: none;
+    height: 20%;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.ajouter-button1:hover {
+    opacity: 0.8;
+    background-color: #0069d9;
+    ;
+}
+
+/* Optional: Add hover effects for better user experience */
+.annuler-button:hover,
+.ajouter-button:hover {
+    opacity: 0.8;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    text-align: center;
+    position: absolute;
+    flex-direction: column;
+    left: 12%;
+    top: 15%;
+    padding-bottom: 30px;
+}

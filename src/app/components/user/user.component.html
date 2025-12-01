@@ -1,0 +1,203 @@
+<nz-content class="container">
+
+    <div class="container" id="main-container">
+        <div *ngIf="users?.length == 0" class="col-lg-12 col-md-12 col-xl-12">
+            <div class="alert alert-info" role="alert">
+                <h4 class="alert-heading">Aucun utilisateurs!</h4>
+                <p>Aucun utilisateur n'a été trouvé.</p>
+            </div>
+        </div>
+
+        <div class="row mx-auto" style="width:100% ;">
+            <div *ngFor="let user of users" class="col-md-6 col-xl-3">
+                <div class="card m-b-30">
+                    <div class="card-body row">
+                        <div class="col-6">
+                            <img [src]="user.image ? 'http://localhost:8081/images/' + user.image : '../../assets/profile.jpg'"
+                                alt="User Image" class="img-fluid rounded-circle w-60">
+                        </div>
+                        <div class="col-6 card-title align-self-center mb-0">
+                            <h5>{{user?.utilisateur}}</h5>
+                            <!-- <p class="m-0">{{user?.jobTitle}}</p> -->
+                        </div>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><i class="fa fa-envelope float-right"></i>Email: {{user?.email}}
+                        </li>
+                        <li class="list-group-item"><i class="fa fa-phone float-right"></i>Téléphone :
+                            {{user?.telephone}}
+                        </li>
+                    </ul>
+                    <div class="card-body">
+                        <div class="float-right btn-group btn-group-sm">
+                            <a (click)="onChangeForm(user)" class="btn btn-primary tooltips" data-placement="top"
+                                data-original-title="Edit"><i class="fa fa-pencil"></i> </a>
+                            <a (click)="onOpenModal(user,'delete')" class="btn btn-secondary tooltips"
+                                data-placement="top" data-original-title="Delete"><i class="fa fa-times"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="fo">
+
+                <!-- Add user Modal -->
+                <div *ngIf="formOpen">
+                    <div class="add-equipement">
+                        <h2>Ajouter un utilisateur</h2>
+                        <form nz-form class="form" [formGroup]="userForm">
+                            <nz-form-item>
+                                <nz-form-control nzHasFeedback
+                                    nzErrorTip="Le champ Utilisateur doit contenir au minimum 3 caractères">
+                                    <input nz-input placeholder="Utilisateur" formControlName="utilisateur">
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-control nzHasFeedback nzErrorTip="Email non valide">
+                                    <input nz-input placeholder="Email" formControlName="email">
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-control nzHasFeedback
+                                    nzErrorTip="Le numéro de téléphone ne doit pas dépasser 8 nombres ">
+                                    <input nz-input placeholder="Téléphone" formControlName="telephone">
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-control nzHasFeedback
+                                    nzErrorTip="Le mot de passe doit contenir au moins 6 caractères">
+                                    <nz-input-group [nzSuffix]="suffixIcon">
+                                        <input nz-input [type]="passwordVisible ? 'text' : 'password'"
+                                            placeholder="Mot de passe" formControlName="motdepasse">
+                                    </nz-input-group>
+                                    <ng-template #suffixIcon>
+                                        <i nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+                                            (click)="togglePasswordVisibility()" class="password-icon"></i>
+                                    </ng-template>
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <div class="form-group">
+                                    <div class="custom-file">
+                                        <input type="file" id="image" accept="image/*" (change)="onFileSelected($event)"
+                                            class="custom-file-input">
+                                        <label class="custom-file-label" for="image">{{ selectedFileName || 'choisir
+                                            une
+                                            image' }}</label>
+                                    </div>
+                                </div>
+                            </nz-form-item>
+
+                            <nz-form-item>
+                                <nz-form-control>
+                                    <div class="button-container" id="ajouter">
+                                        <button nz-button class="annuler-button" type="button"
+                                            (click)="onCancel()">Annuler</button>
+                                        <button nz-button class="ajouter-button" type="submit"
+                                            (click)="onAddUser()">Ajouter</button>
+                                    </div>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Edit Modal -->
+                <div *ngIf="editForm">
+                    <div class="add-equipement">
+                        <h2>Modifier un utilisateur</h2>
+                        <form nz-form class="form" [formGroup]="userForm" (ngSubmit)="onUpdateUser()">
+                            <nz-form-item>
+                                <nz-form-control nzHasFeedback
+                                    nzErrorTip="Le champ Utilisateur doit contenir au minimum 3 caractères">
+                                    <input nz-input placeholder="Utilisateur" formControlName="utilisateur">
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-control nzHasFeedback nzErrorTip="Email non valide">
+                                    <input nz-input placeholder="Email" formControlName="email">
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-control nzHasFeedback
+                                    nzErrorTip="Le numéro de téléphone ne doit pas dépasser 8 nombres ">
+                                    <input nz-input placeholder="Téléphone" formControlName="telephone">
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-control nzHasFeedback
+                                    nzErrorTip="Le mot de passe doit contenir au moins 6 caractères">
+                                    <nz-input-group [nzSuffix]="suffixIcon">
+                                        <input nz-input [type]="passwordVisible ? 'text' : 'password'"
+                                            placeholder="Mot de passe" formControlName="motdepasse">
+                                    </nz-input-group>
+                                    <ng-template #suffixIcon>
+                                        <i nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+                                            (click)="togglePasswordVisibility()" class="password-icon"></i>
+                                    </ng-template>
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <div class="form-group">
+                                    <div class="custom-file">
+                                        <input type="file" id="image" accept="image/*" (change)="onFileSelected($event)"
+                                            class="custom-file-input">
+                                        <label class="custom-file-label" for="image">{{ selectedFileName || 'choisir
+                                            une
+                                            image' }}</label>
+                                    </div>
+                                </div>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-control>
+                                    <div class="button-container" id="modifier">
+                                        <button nz-button class="annuler-button" type="button"
+                                            (click)="onCancelEdit()">Annuler</button>
+                                        <button nz-button class="ajouter-button" type="submit">Modifier</button>
+                                    </div>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Delete Modal -->
+        <div class="modal fade" id="deleteUserModal" tabindex="-1" role="dialog" aria-labelledby="deleteModelLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteModelLabel">Supprimer l'utilisateur</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Voulez-vous vraiment supprimer l’utilisateur {{deleteUser?.utilisateur}}?</p>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Non</button>
+                            <div *ngIf="deleteUser">
+                                <button class="btn btn-danger" data-dismiss="modal"
+                                    (click)="onDeleteUser(deleteUser)">Oui</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Notification for no employees -->
+        <div style="justify-content: center;align-items: center;display: flex;gap: 10px;" *ngIf="!formOpen&&!editForm">
+            <button class="nav-link" (click)="openForm()" class="ajouter-button1"> Ajouter un utilisateur <span
+                    class="sr-only">(current)</span>
+            </button>
+        </div>
+    </div>
+
+
+
+</nz-content>

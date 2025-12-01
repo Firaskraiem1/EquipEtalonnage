@@ -1,0 +1,206 @@
+<nz-content class="container">
+  <div>
+    <h1 class="titre_prestataire">Prestataires</h1>
+
+    <nz-table #basicTable [nzData]="prestataires" [nzBordered]="true" [nzPageIndex]="pageIndex" [nzPageSize]="5"
+      [nzHideOnSinglePage]="true" id="main-container">
+      <thead>
+        <tr>
+          <th>Actions</th>
+          <th>Désignation</th>
+          <th>Prestataire</th>
+          <th>Contact Prestataire</th>
+          <th>Lieu d'étalonnage</th>
+          <th>Date d'étalonnage</th>
+          <th>Certificat d'étalonnage</th>
+          <th>Date futur étalonnage</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="prestataires && prestataires.length > 0">
+        <tr *ngFor="let data of basicTable.data">
+
+          <td>
+            <button nz-button nzType="link"><i nz-icon nzType="edit" (click)="onChangeForm(data)"></i></button>
+            <button nz-button nzType="link"><i nz-icon nzType="delete"
+                (click)="onOpenModal(data,'delete')"></i></button>
+          </td>
+          <td>{{ data.designation }}</td>
+          <td>{{ data.prestataire }}</td>
+          <td>{{ data.contactPrestataire }}</td>
+          <td>{{ data.lieuEtalonnage }}</td>
+          <td>{{ data.dateEtalonnage }}</td>
+          <td><a href="http://localhost:8081/certificats/{{data.certificatEtalonnage}}">{{ data.certificatEtalonnage
+              }}</a></td>
+          <td>{{ data.dateFuturEtalonnage }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+    <div *ngIf="!prestataires || prestataires.length === 0" class="no-data">
+      <nz-empty nzNotFoundContent="Aucun prestataire"></nz-empty>
+    </div>
+    <div class="row" style="align-items: center;justify-content: center;">
+      <div class="fo" *ngIf="formOpen">
+        <div class="add-prestataire">
+          <h2 style="margin-bottom: 50px;">Ajouter un prestataire</h2>
+          <form nz-form class="assign-prestataire-form" [formGroup]="prestataireForm">
+            <nz-form-item>
+              <nz-form-control *ngIf="designationSelected">
+                <nz-select [(ngModel)]="designationSelected" nzPlaceHolder="Désignation" formControlName="designation">
+                  <nz-option [nzLabel]="designationSelected" [nzValue]="designationSelected"></nz-option>
+                </nz-select>
+              </nz-form-control>
+              <nz-form-control *ngIf="!designationSelected">
+                <nz-select nzPlaceHolder="Désignation" formControlName="designation">
+                  <nz-option *ngFor="let designation of equipementsDesignations" [nzLabel]="designation"
+                    [nzValue]="designation"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-form-control nzHasFeedback nzErrorTip="Le champ prestataire doit contenir au minimum 3 caractères">
+                <input nz-input placeholder="Prestataire" formControlName="prestataire">
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-form-control nzHasFeedback
+                nzErrorTip="Le champ contact prestataire doit contenir au minimum 8 caractères">
+                <input nz-input placeholder="Contact Prestataire" formControlName="contactPrestataire">
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-form-control nzHasFeedback
+                nzErrorTip="Le champ lieu d'étalonnage doit contenir au minimum 3 caractères">
+                <input nz-input placeholder="Lieu d'étalonnage" formControlName="lieuEtalonnage">
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-form-control>
+                <nz-date-picker style="width: 550px;" nzPlaceHolder="Date d'étalonnage"
+                  formControlName="dateEtalonnage"></nz-date-picker>
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+              <div class="form-group">
+                <div class="custom-file">
+                  <input type="file" id="image" accept="application/pdf" (change)="onFileSelected($event)"
+                    class="custom-file-input">
+                  <label class="custom-file-label" for="image">{{ selectedFileName || 'choisir
+                    une
+                    certificat' }}</label>
+                </div>
+              </div>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-form-control>
+                <nz-date-picker style="width: 550px;" nzPlaceHolder="Date futur étalonnage"
+                  formControlName="dateFuturEtalonnage"></nz-date-picker>
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-form-control>
+                <div class="button-container" id="ajouter">
+                  <button nz-button class="annuler-button" type="button" (click)="onCancel()">Annuler</button>
+                  <button nz-button class="ajouter-button" type="submit" (click)="onSubmit()"
+                    id="ajouter">Ajouter</button>
+                </div>
+              </nz-form-control>
+            </nz-form-item>
+          </form>
+        </div>
+      </div>
+      <div class="fo" *ngIf="editForm">
+        <div class="add-prestataire">
+          <h2 style="margin-bottom: 50px;">Modifier un prestataire</h2>
+          <form nz-form class="assign-prestataire-form" [formGroup]="prestataireForm">
+            <nz-form-item>
+              <nz-form-control>
+                <nz-select [(ngModel)]="designationSelected" nzPlaceHolder="Désignation" formControlName="designation">
+                  <nz-option *ngFor="let designation of equipementsDesignations" [nzLabel]="designation"
+                    [nzValue]="designation"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-form-control nzHasFeedback nzErrorTip="Le champ prestataire doit contenir au minimum 3 caractères">
+                <input nz-input placeholder="Prestataire" formControlName="prestataire">
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-form-control nzHasFeedback
+                nzErrorTip="Le champ contact prestataire doit contenir au minimum 8 caractères">
+                <input nz-input placeholder="Contact Prestataire" formControlName="contactPrestataire">
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-form-control nzHasFeedback
+                nzErrorTip="Le champ lieu d'étalonnage doit contenir au minimum 3 caractères">
+                <input nz-input placeholder="Lieu d'étalonnage" formControlName="lieuEtalonnage">
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-form-control>
+                <nz-date-picker style="width: 550px;" nzPlaceHolder="Date d'étalonnage"
+                  formControlName="dateEtalonnage"></nz-date-picker>
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+              <div class="form-group">
+                <div class="custom-file">
+                  <input type="file" id="image" accept="application/pdf" (change)="onFileSelected($event)"
+                    class="custom-file-input">
+                  <label class="custom-file-label" for="image">{{ selectedFileName || 'choisir
+                    une
+                    certificat' }}</label>
+                </div>
+              </div>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-form-control>
+                <nz-date-picker style="width: 550px;" nzPlaceHolder="Date futur étalonnage"
+                  formControlName="dateFuturEtalonnage"></nz-date-picker>
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-form-control>
+                <div class="button-container" id="modifier">
+                  <button nz-button class="annuler-button" type="button" (click)="onCancelEdit()">Annuler</button>
+                  <button nz-button class="ajouter-button" type="submit" (click)="updatePrestataire()"
+                    id="ajouter">Modifier</button>
+                </div>
+              </nz-form-control>
+            </nz-form-item>
+          </form>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal fade" id="deletePrestataireModal" tabindex="-1" role="dialog" aria-labelledby="deleteModelLabel"
+      aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="deleteModelLabel">Supprimer le prestataire</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p>Voulez-vous vraiment supprimer le prestataire de designation {{deletedPrestataire?.designation}}?</p>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Non</button>
+              <div *ngIf="deletedPrestataire">
+                <button class="btn btn-danger" data-dismiss="modal"
+                  (click)="deletePrestataire(deletedPrestataire)">Oui</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="justify-content: center;align-items: center;display: flex;gap: 10px;" *ngIf="!formOpen&&!editForm">
+      <button class="nav-link" (click)="openForm()" class="ajouter-button1"> Ajouter un prestataire <span
+          class="sr-only">(current)</span>
+      </button>
+    </div>
+  </div>
+</nz-content>

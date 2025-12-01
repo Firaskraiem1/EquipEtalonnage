@@ -1,0 +1,145 @@
+@import 'https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css';
+@import 'https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css';
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    text-align: center;
+    position: absolute;
+    left: 22%;
+    top: 15%;
+    padding-bottom: 30px;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    /* Optional: to add space between the buttons */
+}
+
+.titre_equipement {
+    text-align: left;
+    padding-bottom: 50px;
+    margin-left: -5%;
+}
+
+.form {
+    justify-content: center;
+    text-align: left;
+    width: 550px;
+}
+
+:host ::ng-deep .ant-table-pagination {
+    justify-content: center;
+    /* Cacher le paginage par défaut */
+}
+
+.ajouter-button1 {
+    background-color: #5a6268;
+    color: white;
+    border: none;
+    height: 20%;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    margin-top: 30px
+}
+
+.ajouter-button1:hover {
+    opacity: 0.8;
+    background-color: #0069d9;
+    ;
+}
+
+.add-equipement {
+
+    margin-top: 30px;
+    background-color: #EDF6FF;
+    /* Optional: Add background color */
+    padding: 20px;
+    /* Optional: Add padding */
+    border-radius: 8px;
+    /* Optional: Add border radius */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 700px;
+}
+
+nz-form-item {
+    display: block;
+    margin-bottom: 16px;
+}
+
+button {
+    margin-right: 10px;
+}
+
+.no-data {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.annuler-button {
+    background-color: #FF3236;
+    color: white;
+    border: none;
+    height: 20%;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-right: 10px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.ajouter-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    height: 20%;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* Optional: Add hover effects for better user experience */
+.annuler-button:hover,
+.ajouter-button:hover {
+    opacity: 0.8;
+}
+
+.header-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    /* Optionnel: Espace en dessous de la ligne */
+}
+
+.left-image {
+    height: 50px;
+    /* Ajustez la taille selon vos besoins */
+    width: auto;
+    /* Maintient le ratio d'aspect de l'image */
+}
+
+.right-button {
+    margin-right: 0;
+    /* Enlève la marge droite par défaut */
+}

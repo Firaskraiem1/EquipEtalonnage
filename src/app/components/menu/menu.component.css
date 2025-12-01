@@ -1,0 +1,259 @@
+/* styles.css */
+@import 'https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css';
+@import 'https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css';
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.layout {
+  /* display: flex; */
+  height: 100%;
+  background-color: transparent;
+}
+
+.sider {
+  background: #F5F6FA;
+  position: fixed;
+  height: 100%;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  padding: 5px;
+  margin-left: 5px;
+  width: 400px;
+  height: 50px;
+  /* Ajustez cette valeur selon vos besoins */
+}
+
+.search span[nz-icon] {
+  margin-right: 10px;
+}
+
+.header {
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: fixed;
+  width: calc(100% - 265px);
+  /* Ajuster la largeur en fonction de la largeur du slider */
+  top: 0;
+  left: 265px;
+  /* Commencer à partir de la fin du slider */
+  z-index: 1000;
+}
+
+.header .search {
+  display: flex;
+  align-items: center;
+}
+
+.header .search input {
+  border: none;
+  outline: none;
+  padding: 5px;
+  margin-left: 5px;
+}
+
+.header .icons {
+  display: flex;
+  align-items: center;
+}
+
+.header .icons span {
+  margin-right: 16px;
+}
+
+.main-layout {
+  margin-left: 265px;
+  /* Espace pour le slider */
+  margin-top: 64px;
+  /* Espace pour le header fixé */
+  overflow-y: auto;
+  width: calc(100% - 265px);
+  padding: 24px;
+}
+
+.content-wrapper {
+  background: #fff;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+}
+
+button {
+  margin-right: 8px;
+  margin-bottom: 8px;
+  width: 70px;
+  text-align: center;
+  padding: 0;
+}
+
+.logo-image {
+  width: 140px;
+  height: 280%;
+  margin-left: -900;
+  margin-top: -10%;
+  background-color: transparent;
+}
+
+.app_name {
+  margin-left: 35%;
+  font-size: 150%;
+  font-weight: bold;
+}
+
+ul {
+  list-style-type: none;
+}
+
+nz-sider ul.nz-menu-inline>li.active {
+  position: relative;
+  background-color: #1890ff;
+  /* Couleur bleue pour la boîte */
+  color: white;
+  /* Couleur du texte */
+  border-radius: 8px;
+  /* Arrondir les coins de la boîte */
+  margin: 10px 0;
+  /* Espace autour de l'élément */
+}
+
+nz-sider ul.nz-menu-inline>li.active::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  /* Décaler légèrement à gauche */
+  top: 50%;
+  transform: translateY(-50%);
+  height: 50%;
+  width: 5px;
+  /* Largeur de la ligne verticale */
+  background-color: #1890ff;
+  /* Couleur bleue pour la ligne verticale */
+  border-radius: 5px;
+  /* Arrondir les coins de la ligne */
+}
+
+ul {
+  list-style-type: none;
+  padding-left: 0;
+  /* Ensure no padding */
+}
+
+ul li {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+}
+
+ul li a {
+  display: flex;
+  align-items: center;
+  width: 240px;
+  height: 60px;
+  text-decoration: none;
+}
+
+ul li span[nz-icon] {
+  margin-right: 3.5%;
+}
+
+.active-link {
+  background-color: #1F64FF;
+  border-radius: 10px;
+  margin-left: 0;
+  /* Remove margin to align with other items */
+  padding: 10px 20px;
+  /* Add padding to match inactive items */
+  width: 240px;
+  height: 60px;
+}
+
+.active-link a {
+  color: white !important;
+}
+
+.active-link a span {
+  color: white !important;
+}
+
+ul li a span {
+  color: #AAB2C8;
+  padding-left: 15px;
+  font-size: 120%;
+  /* Default color for inactive items */
+}
+
+.active-link a span[nz-icon] {
+  margin-right: 3.5%;
+
+}
+
+.active-link,
+ul li a {
+  width: 100%;
+  /* Ensure consistent width */
+  padding: 10px 20px;
+  /* Ensure consistent padding */
+}
+
+
+
+
+
+
+.active-link1 {
+  background-color: #464646;
+  border-radius: 10px;
+  margin-left: 0;
+  /* Remove margin to align with other items */
+
+  /* Add padding to match inactive items */
+  width: 240px;
+  height: 60px;
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+}
+
+.active-link1:hover {
+  background-color: #c60b0b;
+}
+
+.active-link1 a {
+  color: white !important;
+}
+
+.active-link1 a span {
+  color: white !important;
+}
+
+.active-link1 a span[nz-icon] {
+  margin-right: 3.5%;
+
+}
+
+.active-link1,
+ul li a {
+  width: 100%;
+  /* Ensure consistent width */
+  padding: 10px 20px;
+  /* Ensure consistent padding */
+}
