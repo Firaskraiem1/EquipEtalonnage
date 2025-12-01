@@ -1,0 +1,93 @@
+.card-title1 {
+  border-radius: 10px;
+  background-color: rgb(227, 245, 255);
+  width: 190px;
+  height: 120px;
+  margin-top: 1%;
+  padding-left: 10px;
+  flex-shrink: 0;
+  /* Prevent shrinking when scrolling */
+}
+
+.card-title2 {
+  border-radius: 10px;
+  background-color: rgb(229, 236, 246);
+  border: none;
+  width: 190px;
+  height: 120px;
+  margin-top: 1%;
+  padding-left: 15px;
+  flex-shrink: 0;
+  /* Prevent shrinking when scrolling */
+}
+
+.cards-container-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.cards-container {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 10px;
+  padding: 10px 0;
+  scroll-behavior: smooth;
+  width: calc(100% - 40px);
+  /* Adjusting width to fit button */
+  flex-shrink: 0;
+  /* Prevent shrinking when scrolling */
+}
+
+.container {
+  justify-content: center;
+  align-items: center;
+  height: auto;
+  left: 22%;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  /* Adjust the width as needed */
+  height: 8px;
+  /* Adjust the height as needed */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0);
+  /* Transparent color */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0);
+  /* Transparent color */
+}
+
+.scroll-button {
+  background-color: #007bff;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 10px;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.title {
+  color: rgb(0, 0, 34);
+  font-size: 30px;
+  margin-top: 7%;
+  margin-left: -2%;
+}
+
+.value {
+  font-size: 20px;
+  font-weight: bold;
+}

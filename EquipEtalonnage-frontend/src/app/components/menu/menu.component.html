@@ -1,0 +1,91 @@
+<nz-layout class="layout" id="main-container">
+  <nz-sider [nzWidth]="265" class="sider">
+    <div class="logo" style="margin-left: 10px;margin-top: 10%;height: 40px;">
+      <img src="../../../assets/apem.png" class="logo-image">
+    </div>
+    <div class="app_name" style="margin-top: 10px; margin-bottom: 40%;margin-left: 120px;">EquipEtalon</div>
+    <ul nz-menu nzTheme="light" nzMode="inline" style="margin-top: 20%;">
+
+      <li nz-menu-item routerLinkActive="active-link">
+        <a routerLink="/menu/dashboard">
+          <span nz-icon nzType="dashboard"></span>
+          <span>Tableau de bord</span>
+        </a>
+      </li>
+      <li nz-menu-item routerLinkActive="active-link">
+        <a routerLink="/menu/equipement">
+          <span nz-icon nzType="tool"></span>
+          <span>Equipements</span>
+        </a>
+      </li>
+      <li nz-menu-item routerLinkActive="active-link">
+        <a routerLink="/menu/prestataire">
+          <span nz-icon nzType="user"></span>
+          <span>Prestataires</span>
+        </a>
+      </li>
+      <li nz-menu-item routerLinkActive="active-link" *ngIf="admin">
+        <a routerLink="/menu/user">
+          <span nz-icon nzType="user-add" nzTheme="outline"></span>
+          <span>Utilisateurs</span>
+        </a>
+      </li>
+
+      <li nz-menu-item class="active-link1">
+        <a (click)="openModelDeconnexion('delete')">
+          <span nz-icon nzType="logout" nzTheme="outline"></span>
+          <span>Déconnexion</span>
+        </a>
+      </li>
+    </ul>
+  </nz-sider>
+
+
+  <nz-header class="header">
+    <div class="search">
+      <span nz-icon nzType="search"></span>
+      <input nz-input type="text" placeholder="Chercher un équipement" class="search-input" [(ngModel)]="searchText"
+        (ngModelChange)="searchEquipment()" />
+    </div>
+    <div class="icons">
+      <a href="#" class="notification-icon">
+        <span nz-icon nzType="bell"></span>
+        <!-- [nzPopoverContent]="contentTemplate" -->
+
+      </a>
+
+      <nz-avatar [nzSrc]="userImage ? 'http://localhost:8081/images/' + userImage : '../../assets/profile.jpg'"
+        nzIcon="user"> </nz-avatar>
+
+    </div>
+  </nz-header>
+
+  <router-outlet></router-outlet>
+  <!-- <nz-content class="content">
+    <div class="content-wrapper">
+      
+    </div>
+  </nz-content> -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModelLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="deleteModelLabel">Déconnexion</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>Voulez-vous vraiment déconnecter?</p>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Non</button>
+            <div>
+              <button class="btn btn-danger" data-dismiss="modal" (click)="logout()">Oui</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nz-layout>

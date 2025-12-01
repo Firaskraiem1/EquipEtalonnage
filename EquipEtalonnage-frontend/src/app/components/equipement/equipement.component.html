@@ -1,0 +1,182 @@
+<nz-content class="container">
+
+    <div>
+        <h1 class="titre_equipement">Equipements</h1>
+        <!-- <div class="header-line">
+            <img src="../../../assets/prestataire (1).png" alt="Image" class="left-image">
+            <button nz-button nzType="primary" class="right-button" (click)="goToForm()">
+                <i nz-icon nzType="plus"></i>
+            </button>
+        </div> -->
+        <nz-table #basicTable [nzData]="equipements" [nzBordered]="true" [nzPageIndex]="pageIndex" [nzPageSize]="5"
+            [nzHideOnSinglePage]="true" id="main-container">
+            <thead>
+                <tr>
+                    <th>Actions</th>
+                    <th>Code équipement</th>
+                    <th>Désignation</th>
+                    <th>Code matériel</th>
+                    <th>Affectation</th>
+                    <th>Emplacement</th>
+                    <th>Étendue de mesure</th>
+                </tr>
+            </thead>
+            <tbody *ngIf="equipements && equipements.length > 0">
+                <tr *ngFor="let data of basicTable.data ">
+                    <td>
+                        <button nz-button nzType="primary" nzShape="circle" (click)="addPrestataire(data)">P</button>
+                        <button nz-button nzType="link"><i nz-icon nzType="edit"
+                                (click)="onChangeForm(data)"></i></button>
+                        <button nz-button nzType="link" (click)="onOpenModal(data,'delete')"><i nz-icon
+                                nzType="delete"></i></button>
+                    </td>
+                    <td>{{ data.codeEquipement }}</td>
+                    <td>{{ data.designation }}</td>
+                    <td>{{ data.codeMateriel }}</td>
+                    <td>{{ data.affectation }}</td>
+                    <td>{{ data.emplacement }}</td>
+                    <td>{{ data.etendueMesure }}</td>
+                </tr>
+            </tbody>
+        </nz-table>
+        <div *ngIf="!equipements || equipements.length === 0" class="no-data">
+            <nz-empty nzNotFoundContent="Aucun équipement"></nz-empty>
+        </div>
+
+        <!-- <nz-pagination [(nzPageIndex)]="pageIndex" [nzTotal]="total" [nzPageSize]="pageSize"
+            (nzPageIndexChange)="onPageChange($event)"></nz-pagination> -->
+        <div *ngIf="formOpen" style="align-items: center;justify-content: center;display: flex;">
+            <div class="add-equipement">
+                <h2 style="margin-bottom: 50px;">Ajouter un équipement</h2>
+                <form nz-form class="form" [formGroup]="equipementForm" (ngSubmit)="addEquipement()">
+                    <nz-form-item>
+                        <nz-form-control nzHasFeedback
+                            nzErrorTip="Le champ désignation doit contenir au minimum 3 caractères">
+                            <input nz-input placeholder="Désignation" formControlName="designation">
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control nzHasFeedback nzErrorTip=" Le code équipement doit être au format (ex: A-123)">
+                            <input nz-input placeholder="Code équipement" formControlName="codeEquipement">
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control nzHasFeedback
+                            nzErrorTip="Le champ affectation doit contenir au minimum 3 caractères">
+                            <input nz-input placeholder="Affectation" formControlName="affectation">
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control nzHasFeedback
+                            nzErrorTip="Le champ code matériel doit contenir au minimum 3 caractères">
+                            <input nz-input placeholder="Code matériel" formControlName="codeMateriel">
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control>
+                            <nz-select formControlName="etendueMesure" ngModel nzPlaceHolder="Étendue de mesure">
+                                <nz-option *ngFor="let option of etendueDeMesureOptions" [nzLabel]="option"
+                                    [nzValue]="option"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control nzHasFeedback
+                            nzErrorTip="Le champ emplacement doit contenir au minimum 2 caractères">
+                            <input nz-input placeholder="Emplacement" formControlName="emplacement">
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control>
+                            <div class="button-container" id="ajouter">
+                                <button nz-button class="annuler-button" type="button"
+                                    (click)="onCancel()">Annuler</button>
+                                <button nz-button class="ajouter-button" type="submit">Ajouter</button>
+                            </div>
+                        </nz-form-control>
+                    </nz-form-item>
+                </form>
+            </div>
+        </div>
+        <div *ngIf="editForm" style="align-items: center;justify-content: center;display: flex;">
+            <div class="add-equipement">
+                <h2 style="margin-bottom: 50px;">Modifier un équipement</h2>
+                <form nz-form class="form" [formGroup]="equipementForm" (ngSubmit)="updateEquipement()">
+                    <nz-form-item>
+                        <nz-form-control nzHasFeedback
+                            nzErrorTip="Le champ désignation doit contenir au minimum 3 caractères">
+                            <input nz-input placeholder="Désignation" formControlName="designation">
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control nzHasFeedback nzErrorTip=" Le code équipement doit être au format (ex: A-123)">
+                            <input nz-input placeholder="Code équipement" formControlName="codeEquipement">
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control nzHasFeedback
+                            nzErrorTip="Le champ affectation doit contenir au minimum 3 caractères">
+                            <input nz-input placeholder="Affectation" formControlName="affectation">
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control nzHasFeedback
+                            nzErrorTip="Le champ code matériel doit contenir au minimum 3 caractères">
+                            <input nz-input placeholder="Code matériel" formControlName="codeMateriel">
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control>
+                            <nz-select [(ngModel)]="etendueSelected" formControlName="etendueMesure" ngModel
+                                nzPlaceHolder="Étendue de mesure">
+                                <nz-option *ngFor="let option of etendueDeMesureOptions" [nzLabel]="option"
+                                    [nzValue]="option"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control nzHasFeedback
+                            nzErrorTip="Le champ emplacement doit contenir au minimum 2 caractères">
+                            <input nz-input placeholder="Emplacement" formControlName="emplacement">
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control>
+                            <div class="button-container" id="modifier">
+                                <button nz-button class="annuler-button" type="button"
+                                    (click)="onCancelEdit()">Annuler</button>
+                                <button nz-button class="ajouter-button" type="submit">Modifier</button>
+                            </div>
+                        </nz-form-control>
+                    </nz-form-item>
+                </form>
+            </div>
+        </div>
+        <div class="modal fade" id="deleteEquipementModal" tabindex="-1" role="dialog"
+            aria-labelledby="deleteModelLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteModelLabel">Supprimer l'equipement</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Voulez-vous vraiment supprimer l'equipement {{deletedEquipement?.designation}}?</p>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Non</button>
+                            <div *ngIf="deletedEquipement">
+                                <button class="btn btn-danger" data-dismiss="modal"
+                                    (click)="deleteEquipement(deletedEquipement)">Oui</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="justify-content: center;align-items: center;display: flex;gap: 10px;" *ngIf="!formOpen&&!editForm">
+            <button class="nav-link" class="ajouter-button1" (click)="openForm()"> Ajouter un équipement </button>
+        </div>
+    </div>
+</nz-content>

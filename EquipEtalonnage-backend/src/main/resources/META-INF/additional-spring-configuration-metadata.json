@@ -1,0 +1,14 @@
+{
+  "properties": [
+    {
+      "name": "upload.path",
+      "type": "java.lang.String",
+      "description": "A description for 'upload.path'"
+    },
+    {
+      "name": "uploadCertif.path",
+      "type": "java.lang.String",
+      "description": "A description for 'uploadCertif.path'"
+    }
+  ]
+}

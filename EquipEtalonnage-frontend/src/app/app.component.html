@@ -1,0 +1,290 @@
+<!-- <app-menu></app-menu>
+    <router-outlet></router-outlet> -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Frontend</title>
+</head>
+
+<body>
+    <div class="v54_0" *ngIf="index&&!isLoggedIn">
+        <div class="v72_707"></div>
+        <div class="v54_1"> </div>
+        <div class="header">
+            <img src="assets/apem.png" alt="EquipEtalon Logo">
+            <div class="site-name">EquipEtalon</div>
+        </div>
+
+
+        <div class="v72_703">
+
+            <div class="v77_2"><span class="v72_704">Bienvenue dans </span><span class="v72_705">EquipEtalon</span><span
+                    class="v72_706">Un équipement bien étalonné est le
+                    garant d'une précision maîtrisée. </span>
+                <div class="v77_1">
+
+                    <!-- <div class="v72_711">
+                            <div class="v72_712"></div><span class="v72_713">Get Started</span>
+                        </div> -->
+                </div>
+            </div>
+        </div>
+        <div class="v72_703">
+
+            <!-- <h2 style="font-size: 3cap;">Se connecter</h2>
+            <form nz-form class="form" [formGroup]="equipementForm" (ngSubmit)="updateEquipement()">
+              <nz-form-item>
+                <nz-form-control>
+                  <input nz-input placeholder="Email" formControlName="email">
+                </nz-form-control>
+              </nz-form-item>
+              <nz-form-item>
+                <nz-form-control>
+                  <input nz-input placeholder="Mot de passe" formControlName="motdepasse">
+                </nz-form-control>
+              </nz-form-item>
+              <nz-form-item>
+                <nz-form-control>
+                  <div class="button-container">
+                    <button nz-button class="annuler-button" type="button" (click)="onCancelEdit()">Annuler</button>
+                    <button nz-button class="ajouter-button" type="submit">Connexion</button>
+                  </div>
+                </nz-form-control>
+              </nz-form-item>
+            </form> -->
+            <div class="image">
+                <img src="assets/etalonnage.png" style="width: 650px;height: 400px;" />
+            </div>
+        </div>
+
+        <div class="v72_714">
+            <div class="v72_715"><button class="v72_716" (click)="scrollToContact()">Contact</button><button
+                    class="v72_719" (click)="scrollToProduits()">Produits</button><button class="v72_720"
+                    (click)="scrollToAbout()">À propos</button></div>
+            <div class="v72_727">
+
+                <div class="v72_731">
+                    <div class="v72_732">
+                        <button nz-button class="v72_733" style="background-color: transparent;border: transparent;"
+                            (click)="scrollToForm()">Se connecter</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="v72_755">
+            <div class="v72_756"></div>
+            <div class="v72_757">
+                <div class="v72_758"></div>
+                <div class="v72_759"></div>
+                <div class="v72_760"></div>
+                <div class="v72_761">
+                    <div class="v72_762"></div>
+                    <div class="v72_763"></div>
+                    <div class="v72_764"></div>
+                    <div class="v72_765"></div>
+                    <div class="v72_766"></div>
+                    <div class="v72_767"></div>
+                    <div class="v72_768"></div>
+                    <div class="v72_769"></div>
+                    <div class="v72_770"></div>
+                    <div class="v72_771"></div>
+                    <div class="v72_772"></div>
+                    <div class="v72_773"></div>
+                </div>
+                <div class="v72_774"></div>
+                <div class="v72_775"></div>
+                <div class="v72_776"></div>
+                <div class="v72_777"></div>
+                <div class="v72_778"></div>
+                <div class="v72_779"></div>
+                <div class="v72_780"></div>
+                <div class="v72_781"></div>
+                <div class="v72_782">
+                    <div class="v72_783"></div>
+                    <div class="v72_784"></div>
+                    <div class="v72_785"></div>
+                    <div class="v72_786"></div>
+                    <div class="v72_787"></div>
+                    <div class="v72_788"></div>
+                    <div class="v72_789"></div>
+                    <div class="v72_790"></div>
+                    <div class="v72_791"></div>
+                    <div class="v72_792"></div>
+                    <div class="v72_793"></div>
+                    <div class="v72_794"></div>
+                </div>
+                <div class="v72_795"></div>
+                <div class="v72_796">
+                    <div class="v72_797">
+                        <div class="v72_798"></div>
+                        <div class="v72_799"></div>
+                        <div class="v72_800"></div>
+                        <div class="v72_801"></div>
+                        <div class="v72_802"></div>
+                        <div class="v72_803"></div>
+                        <div class="v72_804"></div>
+                        <div class="v72_805"></div>
+                        <div class="v72_806"></div>
+                        <div class="v72_807"></div>
+                        <div class="v72_808"></div>
+                        <div class="v72_809"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="v72_810">
+                <div class="v72_811"><span class="v72_812" style="text-align: center;">Profitez de votre expérience
+                        avec
+                        nous</span></div>
+
+            </div>
+        </div>
+
+        <div class="v74_10" id="contact">
+            <div class="v72_1076"></div>
+            <div class="v72_1077"><span class="v72_1078">Home</span><span class="v72_1079">What is it</span><span
+                    class="v72_1080">How its works</span><span class="v112_56">Why it’s important</span><span
+                    class="v72_1081">Pricing</span></div>
+            <div class="v72_1082"><span class="v72_1083">About</span><span class="v72_1084">Blog</span><span
+                    class="v72_1085">Careers</span><span class="v72_1086">Company</span></div>
+            <div class="v72_1087"><span class="v72_1088">Terms & Conditions</span><span class="v72_1089">Privacy &
+                    Policy</span><span class="v72_1090">Contact</span><span class="v72_1091">Legal</span></div>
+            <div class="v72_1092"><span class="v72_1094">Help</span></div><span class="v72_1095">Besoin d’aide pour
+                quoi
+                que ce soit</span>
+            <div class="v72_1097">
+                <div class="v72_1098"></div>
+                <div class="v72_1099"></div>
+            </div>
+            <div class="v72_1100">
+                <div class="v72_1101"></div>
+                <div class="v72_1102"></div>
+            </div><span class="v72_1103">FAQs</span>
+        </div>
+
+
+        <div class="v138_2">
+            <span class="v72_735" style="text-align: center;" id="formConnect">Se connecter</span>
+            <div class="v72_736"></div>
+            <div class="form_connect">
+                <form nz-form class="form" [formGroup]="loginForm">
+                    <nz-form-item>
+                        <nz-form-control>
+                            <input nz-input class="custom-input" placeholder="Email" formControlName="email">
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control>
+                            <nz-input-group [nzSuffix]="suffixIcon">
+                                <input nz-input [type]="passwordVisible ? 'text' : 'password'"
+                                    placeholder="Mot de passe" formControlName="motdepasse" class="custom-input2">
+                            </nz-input-group>
+                            <ng-template #suffixIcon>
+                                <i nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+                                    (click)="togglePasswordVisibility()"></i>
+                            </ng-template>
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control>
+                            <div class="button-container">
+                                <button nz-button class="ajouter-button" type="submit"
+                                    (click)="login()">Connexion</button>
+                            </div>
+
+                        </nz-form-control>
+                    </nz-form-item>
+                </form>
+            </div>
+        </div>
+
+
+        <div class="v75_233">
+            <span class="v72_959" style="text-align: center;" id="produits">Nos produits</span>
+            <div class="v72_960"></div>
+            <div class="v75_94">
+                <div class="v72_962">
+                    <div class="v72_963"></div>
+                    <span class="v72_964" style="margin-left: 2px;">Voyants</span><span class="v72_964"
+                        style="margin-top: 40px;margin-left: 20px;">led</span>
+                    <div class="v75_166">
+                        <div class="v72_978">
+                            <img src="assets/Interrupteurs panneau.png" style="width: 200px;height: 200px;" />
+                        </div>
+                    </div>
+
+                    <div class="v72_981"></div><span class="v72_982">Solutions</span><span class="v72_982"
+                        style="margin-left: 2px;margin-top: 50px;">integrées</span>
+
+                    <div class="v75_167">
+                        <div class="v72_997">
+                            <img src="assets/solutions integres.png" style="width: 200px;height: 200px;" />
+
+                        </div>
+                    </div>
+
+
+                    <div class="v72_1000">
+                        <div class="v72_1001"></div><span class="v72_1002">Interrupteurs</span><span class="v72_1002"
+                            style="margin-top: 50px;margin-left: 26px;">panneau</span>
+                    </div>
+                    <div class="v72_1020">
+                        <div class="v72_1021"> <img src="assets/led.png" style="width: 250px;height: 250px;" />
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- <div class="header">
+            <img src="assets/apem.png" alt="EquipEtalon Logo">
+            <div class="site-name">EquipEtalon</div>
+        </div> -->
+
+        <div class="v306_10">
+
+            <div class="v306_8">
+                <div class="v112_54"><span class="v72_1025" id="about">À propos</span>
+                    <div class="v72_1026"></div>
+                </div>
+                <div class="v307_12"><span class="v72_1027">Bienvenue dans notre application de gestion des
+                        équipements,
+                        un
+                        outil robuste conçu pour simplifier la gestion des étalonnages et des prestataires. Notre
+                        plateforme offre une interface conviviale pour ajouter, modifier et suivre les équipements,
+                        ainsi que pour gérer les dates d'étalonnage et les rapports associés. Avec des
+                        fonctionnalités
+                        avancées telles que les alertes automatiques et la sécurité des données, nous nous engageons
+                        à
+                        optimiser vos processus tout en assurant la sécurité et la fiabilité des informations
+                        essentielles à votre entreprise.
+                    </span>
+
+                    <div class="v151_498">
+                        <div class="v118_36"></div>
+                        <div class="v118_37"></div>
+                        <div class="v118_38"></div>
+                        <div class="v118_39"></div>
+                        <div class="v118_40"></div>
+                        <div class="v118_41"></div>
+                        <div class="v118_42">
+                            <div class="v118_25">
+                                <div class="v118_26">
+                                    <div class="v118_27"></div>
+                                    <div class="v118_28"></div>
+                                    <div class="v118_35"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <router-outlet></router-outlet>
+</body>
+
+</html>

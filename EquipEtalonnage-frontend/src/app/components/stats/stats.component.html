@@ -1,0 +1,21 @@
+<nz-content class="container">
+  <h1 class="title">Tableau de bord</h1>
+
+  <div class="cards-container-wrapper">
+    <div class="cards-container" #cardsContainer>
+      <nz-card class="card-title1" style="bottom: 8px;">
+        <p>Nombre des équipements</p>
+        <p class="value">{{totalNumber}}</p>
+      </nz-card>
+      <div *ngFor="let designation of equipementsDesignations; let i = index">
+        <nz-card [ngClass]="i % 2 === 0 ? 'card-title2' : 'card-title1'">
+          <p>{{designation}}</p>
+          <p class="value">{{getValue(designation)}}</p>
+        </nz-card>
+      </div>
+    </div>
+    <button class="scroll-button" (click)="scrollRight()">
+      <span>&#x27A1;</span>
+    </button>
+  </div>
+</nz-content>
